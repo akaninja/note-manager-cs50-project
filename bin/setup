@@ -1,0 +1,18 @@
+#!/usr/bin/env ruby
+require 'fileutils'
+include FileUtils
+
+# path to application root
+APP_ROOT = File.expand_path('..', __dir__)
+
+def system!(args)
+  system(*args) || abort("\n== Command #{args} failed ==")
+end
+
+chdir APP_ROOT do
+  puts '== Installing dependencies =='
+  system! 'gem instal bundler --conservative'
+  system('bundle check') || system!('bundle install')
+
+  puts "\n== Ready! ==\n"
+end
