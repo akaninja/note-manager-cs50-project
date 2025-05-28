@@ -1,7 +1,7 @@
 source 'https://rubygems.org'
 
 gem 'dotenv', groups: [:development, :test]
-gem 'byebug'
+gem "debug", ">= 1.0.0"
 gem 'puma'
 gem 'rack'
 gem 'rake'

@@ -1,14 +1,16 @@
+require 'json'
+
 class Router
   def initialize(request)
     @request = request
   end
 
-  def route!
+  def call
     case @request.path
     when "/"
-      [200, {}, [{ message: 'Bem-vindo ao NoteManager!' }.to_json]]
+      ok({ message: 'Bem-vindo ao NoteManager!' }.to_json)
     when "/notes"
-      [200, {}, [{notes: [] }.to_json]]
+      ok({notes: [] }.to_json)
     else
       not_found
     end
@@ -18,5 +20,9 @@ class Router
 
   def not_found(msg = "Not Found")
     [404, { "content-type" => "text/plain" }, [msg]]
+  end
+
+  def ok(body)
+    [200, {}, [body]]
   end
 end
