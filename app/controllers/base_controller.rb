@@ -25,16 +25,27 @@ class BaseController
   end
 
   def render_erb(file_path)
-    File.read(file_path)
+    raw = File.read(file_path)
+    ERB.new(raw).result(binding)
   end
 
   def render(body, status: 200)
     [status, { "content-type" => "text/html" }, [body]]
   end
 
-  def redirect_to(uri)
-    [302, { "Location" => uri }, []]
+  def render_partial(template_file)
+    file_path = File.expand_path(File.join("../../views", template_file), __FILE__)
+
+    if File.exist?(file_path)
+      render_erb(file_path)
+    else
+      "Error: Partial file not available: #{template_file}"
+    end
   end
+
+  # def redirect_to(uri)
+  #   [302, { "Location" => uri }, []]
+  # end
 
   def params
     request.params
