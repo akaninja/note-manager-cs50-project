@@ -14,8 +14,26 @@
 #
 # See https://rubydoc.info/gems/rspec-core/RSpec/Core/Configuration
 RSpec.configure do |config|
+  require_relative "../config/application"
   require 'debug'
   require 'rack/test'
+  require 'capybara'
+  require 'capybara/rspec'
+
+  Capybara.app = NoteManager::Application.new
+
+  Capybara.register_driver :rack_test do |app|
+    Capybara::RackTest::Driver.new(app, headers: { 'HTTP_USER_AGENT' => 'Capybara' })
+  end
+
+  config.before(:suite) do
+    ENV["RACK_ENV"] = "test"
+  end
+
+  config.after(:suite) do
+    ENV["RACK_ENV"] = "development"
+  end
+  # config selenium_chrome_headless for system testing
   # rspec-expectations config goes here. You can use an alternate
   # assertion/expectation library such as wrong or the stdlib/minitest
   # assertions if you prefer.
@@ -97,4 +115,5 @@ RSpec.configure do |config|
   # as the one that triggered the failure.
   Kernel.srand config.seed
 =end
+
 end

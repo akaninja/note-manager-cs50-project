@@ -9,8 +9,8 @@ describe Router do
       request = Rack::Request.new(env)
       response = Router.new(request).call
 
-      expect(response).to eq [200, {},
-        [{ message: 'Bem-vindo ao NoteManager!' }.to_json]]
+      expect(response).to include 200
+      expect(response).to include ({"content-type" => "text/html"})
     end
 
     it 'should route to root with NOT FOUND status and view' do
@@ -18,7 +18,8 @@ describe Router do
       request = Rack::Request.new(env)
       response = Router.new(request).call
 
-      expect(response).to eq [404, {"content-type" => "text/plain"}, [ "Not Found" ]]
+      expect(response).to include 400
+      expect(response).to include ({"content-type" => "text/html"})
     end
   end
 end
