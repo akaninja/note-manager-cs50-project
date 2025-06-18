@@ -28,7 +28,7 @@ module NoteManager
       end
 
       def reset_database
-        
+        # TODO
       end
     end
   end

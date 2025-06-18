@@ -1,9 +1,6 @@
 ARG RUBY_VERSION=3.4.4
 FROM docker.io/library/ruby:$RUBY_VERSION AS base
 
-# Rails app lives here
-WORKDIR /app
-
 # Install base packages
 RUN apt-get update -qq && \
     apt-get install --no-install-recommends -y curl libjemalloc2 sqlite3 && \
@@ -26,23 +23,20 @@ RUN curl -sL https://github.com/nodenv/node-build/archive/master.tar.gz | tar xz
     rm -rf /tmp/node-build-master
 # RUN corepack enable && yarn set version $YARN_VERSION
 
+# Rails app lives here
+WORKDIR /note-manager
+
 # Install application gems
 RUN gem update --system && \
     gem install bundler
+ADD Gemfile Gemfile
+COPY Gemfile Gemfile.lock ./
 RUN bundle install
 
 # Install node modules
 # COPY package.json yarn.lock ./
 # RUN yarn install --immutable
 
-# Copy application code
-COPY . .
+ADD . /note-manager
 
 # RUN rm -rf node_modules
-
-# Final stage for app image
-FROM base
-
-# Start server via Thruster by default, this can be overwritten at runtime
-EXPOSE 3000
-CMD ["./bin/bash"]

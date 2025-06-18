@@ -3,8 +3,8 @@ require 'bundler/setup'
 Bundler.require(:default, ENV['RACK_ENV'] || 'development')
 
 # Load environment variables from .env file
-require 'dotenv'
-Dotenv.load
+# require 'dotenv'
+# Dotenv.load
 
 # Load the application configuration file
 require_relative 'config/application'

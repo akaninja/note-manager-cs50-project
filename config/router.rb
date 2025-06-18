@@ -30,11 +30,7 @@ class Router
   end
 
   def not_found(msg = "Not Found")
-    [404, { "content-type" => "text/plain" }, [msg]]
-  end
-
-  def ok(body)
-    [200, {"content-type" => "text/plain"}, [body]]
+    [404, { "content-type" => "text/html" }, [msg]]
   end
 
   def route_params
