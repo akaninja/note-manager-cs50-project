@@ -1,7 +1,16 @@
 require 'spec_helper'
+require_relative "../../config/database"
 
 describe 'Note' do
   context '.all' do
+    db = NoteManager::Database.connect
+    before(:each) do
+      db.execute('BEGIN TRANSACTION;')
+    end
+
+    after(:each) do
+      db.execute('ROLLBACK TRANSACTION;')
+    end
     it 'returns all Note objects' do
       Note.new(title: "Notebook review", description: "Great value.").save
       Note.new(title: "Groceries", description: "Onions, lettuce, tomatos").save
@@ -18,12 +27,11 @@ describe 'Note' do
     end
   end
 
-  context '#save'do
+  xcontext '#save'do
     xit 'saves to database' do
       note = Note.new(title: "Notebook review", description: "Great value.")
       note.save
 
       expect(note.persisted?).to eq true
     end
-  end
-end
+  end end

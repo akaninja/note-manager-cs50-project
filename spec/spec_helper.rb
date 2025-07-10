@@ -27,14 +27,6 @@ RSpec.configure do |config|
     Capybara::RackTest::Driver.new(app, headers: { 'HTTP_USER_AGENT' => 'Capybara' })
   end
 
-  config.before(:each) do
-    NoteManager::Database.connect
-  end
-
-  config.after(:each) do
-    File.delete("config/db/test_note_manager.db")
-  end
-
   config.before(:suite) do
     ENV["RACK_ENV"] = "test"
   end
@@ -42,6 +34,7 @@ RSpec.configure do |config|
   config.after(:suite) do
     ENV["RACK_ENV"] = "development"
   end
+
   # config selenium_chrome_headless for system testing
   # rspec-expectations config goes here. You can use an alternate
   # assertion/expectation library such as wrong or the stdlib/minitest
