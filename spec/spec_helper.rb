@@ -15,6 +15,7 @@
 # See https://rubydoc.info/gems/rspec-core/RSpec/Core/Configuration
 RSpec.configure do |config|
   require_relative "../config/application"
+  require_relative "../config/database"
   require 'debug'
   require 'rack/test'
   require 'capybara'
@@ -24,6 +25,14 @@ RSpec.configure do |config|
 
   Capybara.register_driver :rack_test do |app|
     Capybara::RackTest::Driver.new(app, headers: { 'HTTP_USER_AGENT' => 'Capybara' })
+  end
+
+  config.before(:each) do
+    NoteManager::Database.connect
+  end
+
+  config.after(:each) do
+    File.delete("config/db/test_note_manager.db")
   end
 
   config.before(:suite) do

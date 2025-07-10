@@ -6,17 +6,19 @@ class BaseModel
 
     def save(object)
       serialized_object = object.to_hash
-      serialized_object.delete(:id)
+      serialized_object = delete_fields_to_save(serialized_object)
       data = serialized_object.keys.join(", ")
       values = serialized_object.values
-      db.execute("INSERT INTO #{object.class.to_s.downcase + "s"} (#{data}) VALUES (?, ?, ?, ?)", values)
-      db.close
+      db.execute("INSERT INTO #{object.class.to_s.downcase + "s"} (#{data}) VALUES (?, ?)", values)
     end
 
     def all
-      objects = db.execute("SELECT * FROM #{self.class}")
-      db.close
-      objects.map { |o| new(JSON.parse(o)) }
+      headers = db.execute ("SELECT name FROM pragma_table_info('#{ self.to_s + "s"}');")
+      objects = db.execute("SELECT * FROM #{self.to_s + "s"}")
+      objects.map do |object|
+        command = headers.flatten.map.with_index { |n,i| [n.to_sym, object[i]] }
+        self.new(Hash[*command.flatten])
+      end
     end
 
     private
@@ -30,17 +32,16 @@ class BaseModel
       end
       @db
     end
+
+    def delete_fields_to_save(serialized_object)
+      serialized_object.delete_if { |k, v| k == :id or k == :created_at }
+      serialized_object
+    end
   end
 
   extend ClassMethods
 
   def save
     self.class.save(self)
-  end
- 
-  private
-
-  def ensure_presence_of_id
-    self.id ||= self.class.next_available_id
   end
 end

@@ -18,17 +18,17 @@ module NoteManager
         # Create table if they dont exist
         @db.execute <<~SQL
         CREATE TABLE IF NOT EXISTS notes (
-        id INT PRIMARY KEY,
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
         title VARCHAR(255) NOT NULL,
         description TEXT NOT NULL,
-        created_at DATETIME NOT NULL,
-        updated_at DATETIME NOT NULL
+        created_at DATETIME default CURRENT_TIMESTAMP
         );
         SQL
       end
 
-      def reset_database
-        # TODO
+      def drop_database
+        File.delete("config/db/note_manager.db")
+        File.delete("config/db/test_note_manager.db")
       end
     end
   end

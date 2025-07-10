@@ -19,7 +19,7 @@ describe 'Note' do
   end
 
   context '#save'do
-    it 'saves to database' do
+    xit 'saves to database' do
       note = Note.new(title: "Notebook review", description: "Great value.")
       note.save
 

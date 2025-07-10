@@ -1,11 +1,9 @@
 class Note < BaseModel
-  attr_accessor :id, :title, :description, :completed, :created_at, :updated_at
+  attr_accessor :id, :title, :description, :completed, :created_at
   def initialize(attributes = {})
     @id = attributes[:id]
     @title = attributes[:title]
     @description = attributes[:description]
-    @created_at = Time.now
-    @updated_at = Time.now
   end
 
   def to_hash
@@ -14,7 +12,6 @@ class Note < BaseModel
       title: @title,
       description: @description,
       created_at: @created_at,
-      updated_at: @updated_at
     }
   end
 
