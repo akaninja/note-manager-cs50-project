@@ -12,5 +12,4 @@ gem "rack-test", "~> 2.2.0"
 gem 'rspec', "~> 3.13.0"
 gem "sqlite3", "~> 2.6"
 
-
 gem "selenium-webdriver", "~> 4.33"

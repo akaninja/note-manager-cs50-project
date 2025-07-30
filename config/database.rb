@@ -27,8 +27,12 @@ module NoteManager
       end
 
       def drop_database
-        File.delete("config/db/note_manager.db")
-        File.delete("config/db/test_note_manager.db")
+        case ENV["RACK_ENV"]
+        when "development"
+          File.delete("config/db/note_manager.db") if File.exist?("config/db/note_manager.db")
+        when "test"
+          File.delete("config/db/test_note_manager.db") if File.exist?("config/db/test_note_manager.db")
+        end
       end
     end
   end

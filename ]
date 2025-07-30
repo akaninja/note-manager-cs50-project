@@ -1,0 +1,22 @@
+class NotesController < BaseController
+  def initialize(request)
+    @request = request
+  end
+
+  def index
+    note = Note.new(title: "Review", description: "Good", id: 1)
+    @notes = [note]
+    # @notes = Note.all
+    @note = Note.new
+    render template
+  end
+
+  def show
+    @note = Note.find(params[:id])
+  end
+
+  def create
+    debugger
+    @note = Note.new(params).save
+  end
+end

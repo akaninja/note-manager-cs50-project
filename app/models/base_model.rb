@@ -3,13 +3,17 @@ require 'sqlite3'
 
 class BaseModel
   module ClassMethods
-
     def save(object)
       serialized_object = object.to_hash
       serialized_object = delete_fields_to_save(serialized_object)
       data = serialized_object.keys.join(", ")
       values = serialized_object.values
-      db.execute("INSERT INTO #{object.class.to_s.downcase + "s"} (#{data}) VALUES (?, ?)", values)
+      begin
+        db.execute("INSERT INTO #{object.class.to_s.downcase + "s"} (#{data}) VALUES (?, ?)", values)
+        object
+      rescue
+        false
+      end
     end
 
     def all
