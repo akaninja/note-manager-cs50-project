@@ -43,9 +43,9 @@ class BaseController
     end
   end
 
-  # def redirect_to(uri)
-  #   [302, { "Location" => uri }, []]
-  # end
+  def redirect_to(uri, template)
+    [302, { "location" => uri }, template]
+  end
 
   def params
     request.params

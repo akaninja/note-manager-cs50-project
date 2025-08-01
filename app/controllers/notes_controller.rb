@@ -11,12 +11,13 @@ class NotesController < BaseController
 
   def show
     @note = Note.find(params[:id])
+    render template
   end
 
   def create
     @note = Note.new(note_params)
     if @note.save
-      render template(:show)
+      redirect_to("http://localhost:3000/notes/#{@note.id.to_s}", template(:show))
     else
       @notes = Note.all
       render template(:index)

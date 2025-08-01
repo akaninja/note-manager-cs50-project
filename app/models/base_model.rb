@@ -9,7 +9,6 @@ class BaseModel
       serialized_object = delete_fields_to_save(serialized_object)
       data = serialized_object.keys.join(", ")
       values = serialized_object.values
-      debugger
       begin
         db.execute("INSERT INTO #{object.class.to_s.downcase + "s"} (#{data}) VALUES (?, ?)", values)
         object.id = db.execute("SELECT last_insert_rowid()")[0][0]
@@ -20,12 +19,17 @@ class BaseModel
     end
 
     def all
-      headers = db.execute ("SELECT name FROM pragma_table_info('#{ self.to_s + "s"}');")
       objects = db.execute("SELECT * FROM #{self.to_s + "s"}")
       objects.map do |object|
         command = headers.flatten.map.with_index { |n,i| [n.to_sym, object[i]] }
         self.new(Hash[*command.flatten])
       end
+    end
+
+    def find(id)
+      attributes = db.execute("SELECT * FROM #{self.to_s}s WHERE id=#{id}").flatten
+      command = headers.flatten.map.with_index { |n,i| [n.to_sym, attributes[i]] }
+      self.new(Hash[*command.flatten])
     end
 
     private
@@ -43,6 +47,10 @@ class BaseModel
     def delete_fields_to_save(serialized_object)
       serialized_object.delete_if { |k, v| k == :id or k == :created_at }
       serialized_object
+    end
+
+    def headers
+      db.execute ("SELECT name FROM pragma_table_info('#{ self.to_s + "s"}');")
     end
   end
 

@@ -20,6 +20,7 @@ feature "visit notes path" do
     allow(Note).to receive(:new)
     allow(Note).to receive(:all).and_return([note])
     allow(Note).to receive(:new).with({title: note.title, description: note.description}).and_return(note)
+    allow(Note).to receive(:find).with('1').and_return(note)
     allow(note).to receive(:save).and_return(note)
 
     visit '/notes'
@@ -28,6 +29,8 @@ feature "visit notes path" do
     click_on 'Submit'
 
     expect(Note).to have_received(:new).with({title: note.title, description: note.description}).once
+    expect(Note).to have_received(:find).with('1')
+    expect(current_path).to eq "/notes/1"
     expect(page).to have_content(note.title)
     expect(page).to have_content(note.description)
   end
