@@ -4,9 +4,7 @@ class NotesController < BaseController
   end
 
   def index
-    note = Note.new(title: "Review", description: "Good", id: 1)
-    @notes = [note]
-    # @notes = Note.all
+    @notes = Note.all
     @note = Note.new
     render template
   end
@@ -20,8 +18,7 @@ class NotesController < BaseController
     if @note.save
       render template(:show)
     else
-      # @notes = Note.all
-      @notes = []
+      @notes = Note.all
       render template(:index)
     end
   end

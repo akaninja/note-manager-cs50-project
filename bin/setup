@@ -1,6 +1,7 @@
 #!/usr/bin/env ruby
 require 'fileutils'
 include FileUtils
+require_relative '../config/database.rb'
 
 # path to application root
 APP_ROOT = File.expand_path('..', __dir__)
@@ -13,6 +14,10 @@ chdir APP_ROOT do
   puts '== Installing dependencies =='
   system! 'gem instal bundler --conservative'
   system('bundle check') || system!('bundle install')
+
+  puts '== Setting up database =='
+  NoteManager::Database.connect
+  NoteManager::Database.setup_database
 
   puts "\n== Ready! ==\n"
 end

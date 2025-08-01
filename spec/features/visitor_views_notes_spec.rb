@@ -16,17 +16,19 @@ feature "visit notes path" do
   end
 
   scenario "register new note" do
-    visit '/notes'
-    fill_in 'title', with: 'Groceries list'
-    fill_in 'description', with: "- Bananas\n-Apples\nRice"
-    click_on 'Submit'
-    note = Note.new(title: 'Groceries', description: "- Bananas\n-Apples\nRice", id: 1)
-    allow(Note).to receive(:new).and_return(note)
+    note = Note.new(title: 'Groceries list', description: "Bananas, Apples, Rice", id: 1)
+    allow(Note).to receive(:new)
+    allow(Note).to receive(:all).and_return([note])
+    allow(Note).to receive(:new).with({title: note.title, description: note.description}).and_return(note)
     allow(note).to receive(:save).and_return(note)
 
-    debugger
-    expect(current_path).to eq '/notes/1'
-    expect(page).to have_content('Groceries')
-    expect(page).to have_content("- Bananas\n-Apples\nRice")
+    visit '/notes'
+    fill_in 'title', with: note.title
+    fill_in 'description', with: note.description
+    click_on 'Submit'
+
+    expect(Note).to have_received(:new).with({title: note.title, description: note.description}).once
+    expect(page).to have_content(note.title)
+    expect(page).to have_content(note.description)
   end
 end

@@ -1,5 +1,6 @@
 require 'json'
 require 'sqlite3'
+require_relative '../../config/database.rb'
 
 class BaseModel
   module ClassMethods
@@ -8,8 +9,10 @@ class BaseModel
       serialized_object = delete_fields_to_save(serialized_object)
       data = serialized_object.keys.join(", ")
       values = serialized_object.values
+      debugger
       begin
         db.execute("INSERT INTO #{object.class.to_s.downcase + "s"} (#{data}) VALUES (?, ?)", values)
+        object.id = db.execute("SELECT last_insert_rowid()")[0][0]
         object
       rescue
         false
