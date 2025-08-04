@@ -7,6 +7,14 @@
     <main>
 
       <div class="album py-5 bg-light">
+        <% if @note.errors.any? %>
+          <% @note.errors.each do |message| %>
+            <div class="alert alert-danger" role="alert">
+              <%= message %>
+            </div>
+          <% end %>
+        <% end %>
+
         <div class="container">
           <form action="/notes" method="post">
             <div class="mb-3">
