@@ -1,33 +1,18 @@
 <header>
-  <div class="bg-dark collapse" id="navbarHeader" style="">
-    <div class="container">
-      <div class="row">
-        <div class="col-sm-8 col-md-7 py-4">
-          <h4 class="text-white">About</h4>
-          <p class="text-muted">
-          Hi! I am Andre Kanamura and this is my "CS50 Introduction to Computer Science" project.
-          </p>
-        </div>
-        <div class="col-sm-4 offset-md-1 py-4">
-          <h4 class="text-white">Find me!</h4>
-          <ul class="list-unstyled">
-            <li><a href="#" class="text-white">Follow on Instagram</a></li>
-            <li><a href="#" class="text-white">Follow me on Flickr</a></li>
-            <li><a href="#" class="text-white">Email me</a></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </div>
   <div class="navbar navbar-dark bg-dark shadow-sm">
     <div class="container">
       <a href="#" class="navbar-brand d-flex align-items-center">
         <i class="fa-solid fa-file-lines me-3" style="color: #f0f0f0;"></i>
         <strong>NoteManager</strong>
       </a>
-      <button class="navbar-toggler collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#navbarHeader" aria-controls="navbarHeader" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
+    <ul class="nav">
+      <% if user_logged_in? %>
+        <form action="/sessions" method="post">
+          <input type="hidden" name="_method" value="delete">
+          <button type="submit" class="btn btn-secondary">Logout</button>
+        </form>
+      <% end %>
+    </ul>
     </div>
   </div>
 </header>

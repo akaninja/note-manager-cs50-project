@@ -35,18 +35,22 @@ class Router
 
   def route_params
     @route_info ||= begin
-      resource = path_sections[0] || "base"
+      resource = path_sections[0] || "home"
       id, action = find_id_and_action(path_sections[1])
       { resource: resource, action: action, id: id }
     end
   end
 
   def find_id_and_action(section)
+    action = if @request.get?
+               :index
+             else
+               @request.params['_method'] == "delete" ? :destroy : :create
+             end
     case section
     when "new"
       [nil, :new]
     when nil
-      action = @request.get? ? :index : :create
       [nil, action]
     else
       [section, :show]

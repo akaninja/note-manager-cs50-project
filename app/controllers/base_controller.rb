@@ -1,18 +1,27 @@
 class BaseController
-  attr_reader :request
+  require_relative '../helpers/flash_helpers.rb'
+  include FlashHelpers
+  attr_accessor :request, :session
 
   def initialize(request)
     @request = request
-  end
-
-  def index
-    render template
+    @session = request.session
   end
 
   private
 
-  def template(name = params[:action])
-    templates_dir = self.class.name.downcase.sub("controller", "")
+  def user_logged_in?
+    !current_user.nil?
+  end
+
+  def current_user
+    return nil if session['user_id'] == nil or session['user_id'] == 0
+
+    User.find(session['user_id'])
+  end
+
+  def template(name = params[:action], controller_name = nil)
+    templates_dir = controller_name || self.class.name.downcase.sub("controller", "")
     template_file = File.join(templates_dir, "#{name}.html.erb")
 
     file_path = File.expand_path(File.join("../../views", template_file), __FILE__)
@@ -44,10 +53,16 @@ class BaseController
   end
 
   def redirect_to(uri, template)
-    [302, { "location" => uri }, template]
+    [303, { "location" => uri }, template]
   end
 
   def params
     request.params
+  end
+
+  def symbolize_keys(hash)
+    symbolized_hash = {}
+    hash.each_pair { |k,v| symbolized_hash[k.to_sym] = v }
+    symbolized_hash
   end
 end

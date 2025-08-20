@@ -7,15 +7,22 @@
     <main>
 
       <div class="album py-5 bg-light">
-        <% if @note.errors.any? %>
-          <% @note.errors.each do |message| %>
-            <div class="alert alert-danger" role="alert">
-              <%= message %>
+        <div class="container">
+          <% if @note.errors.any? %>
+            <% @note.errors.each do |message| %>
+              <div class="alert alert-danger" role="alert">
+                <%= message %>
+              </div>
+            <% end %>
+          <% end %>
+
+          <% notice = get_flash('notice') %>
+          <% unless notice == nil or notice == "" %>
+            <div class="alert alert-success" role="alert">
+              <%= notice %>
             </div>
           <% end %>
-        <% end %>
 
-        <div class="container">
           <form action="/notes" method="post">
             <div class="mb-3">
               <label for="title" class="form-label">Title</label>
