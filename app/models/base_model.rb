@@ -13,7 +13,8 @@ class BaseModel
         db.execute("INSERT INTO #{object.class.to_s.downcase + "s"} (#{data}) VALUES (?, ?)", values)
         object.id = db.execute("SELECT last_insert_rowid()")[0][0]
         object
-      rescue
+      rescue SQLite3::Exception => e
+        puts "SQLite Error: #{e.message}"
         false
       end
     end
@@ -29,7 +30,19 @@ class BaseModel
     def find(id)
       attributes = db.execute("SELECT * FROM #{self.to_s}s WHERE id=#{id}").flatten
       command = headers.flatten.map.with_index { |n,i| [n.to_sym, attributes[i]] }
+      return nil if command.flatten.empty?
+
       self.new(Hash[*command.flatten])
+    end
+
+    def find_by(attributes = {})
+      sql_query = "SELECT * FROM #{self.to_s}s WHERE "
+      attributes.each_pair { |k,v| sql_query << "#{k}='#{v}' AND " }
+      objects = db.execute(sql_query.delete_suffix("AND "))
+      objects.map do |object|
+        command = headers.flatten.map.with_index { |n,i| [n.to_sym, object[i]] }
+        self.new(Hash[*command.flatten])
+      end
     end
 
     private
@@ -45,7 +58,7 @@ class BaseModel
     end
 
     def delete_fields_to_save(serialized_object)
-      serialized_object.delete_if { |k, v| k == :id or k == :created_at }
+      serialized_object.delete_if { |k, v| k == :id or k == :created_at or k == :password}
       serialized_object
     end
 
@@ -58,5 +71,13 @@ class BaseModel
 
   def save
     self.class.save(self)
+  end
+
+  def validate_presence_of(*args)
+    args.each do |sym|
+      if self.send(sym) == "" or self.send(sym) == nil
+        @errors << "#{sym.capitalize} can't be blank"
+      end
+    end
   end
 end

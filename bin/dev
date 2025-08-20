@@ -1,0 +1,10 @@
+#!/usr/bin/env ruby
+require 'fileutils'
+include FileUtils
+
+# path to application root
+APP_ROOT = File.expand_path('..', __dir__)
+
+chdir APP_ROOT do
+  system('rackup -p 3000 --host 0.0.0.0')
+end

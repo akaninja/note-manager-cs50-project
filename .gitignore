@@ -1,0 +1,40 @@
+# Ignore bundler config
+.bundle/
+
+# Ignore all environment files
+.env*
+!/.env.development
+!/.env.test
+
+# Ignore all logfiles and tempfiles
+/log/*
+!/log/.keep
+/tmp/*
+
+# Ignore pidfiles, but keep the directory
+/tmp/pids/*
+!/tmp/pids/
+*.pid
+
+# Ignore storage (uploaded files in development and any SQLite databases)
+/storage/*
+!/storage/.keep
+config/db/*
+!config/db/
+
+# Ignore master key for decrypting credentials and more
+/config/master.key
+
+# Ignore editor and OS specific files
+.DS_Store
+.idea/
+.vscode/
+
+# Ignore test results
+/coverage/
+
+# Ignore compiled assets
+/public/assets/
+/public/packs/
+/public/packs-test/
+/node_modules/

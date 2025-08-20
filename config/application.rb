@@ -7,6 +7,9 @@ require_relative 'router'
 module NoteManager
   class Application
     def call(env)
+      env['rack.session'] = {} if env['rack.session'] == nil
+      env['rack.session']['user_id'] = 0 if env['rack.session']['user_id'] == nil
+      env['rack.session']['flash'] = {} if env['rack.session']['flash'] == nil
       request = Rack::Request.new(env)
       serve_request(request)
     end

@@ -1,17 +1,25 @@
 class NotesController < BaseController
-  def initialize(request)
-    @request = request
-  end
-
   def index
-    @notes = Note.all
-    @note = Note.new
-    render template
+    if user_logged_in?
+      @notes = Note.all
+      @note = Note.new
+      render template
+    else
+      set_flash('alert', "Not authorized.")
+
+      redirect_to("http://localhost:3000", template(:index, "base"))
+    end
   end
 
   def show
-    @note = Note.find(params[:id])
-    render template
+    if user_logged_in?
+      @note = Note.find(params[:id])
+      render template
+    else
+      set_flash('alert', "Not authorized.")
+
+      redirect_to("http://localhost:3000", template(:index, "base"))
+    end
   end
 
   def create
@@ -29,11 +37,5 @@ class NotesController < BaseController
   def note_params
     s_params = symbolize_keys(params)
     { title: s_params[:title], description: s_params[:description] }
-  end
-
-  def symbolize_keys(hash)
-    symbolized_hash = {}
-    hash.each_pair { |k,v| symbolized_hash[k.to_sym] = v }
-    symbolized_hash
   end
 end

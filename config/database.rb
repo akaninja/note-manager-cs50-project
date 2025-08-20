@@ -24,6 +24,14 @@ module NoteManager
         created_at DATETIME default CURRENT_TIMESTAMP
         );
         SQL
+        @db.execute <<~SQL
+        CREATE TABLE IF NOT EXISTS users (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        email VARCHAR(255) NOT NULL UNIQUE,
+        password_digest VARCHAR(255) NOT NULL,
+        created_at DATETIME default CURRENT_TIMESTAMP
+        );
+        SQL
       end
 
       def drop_database

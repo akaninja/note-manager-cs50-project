@@ -2,18 +2,19 @@ Note Manager
 ============
 
 Project for CS50 course.
+
 This is a simple note manager application built with Ruby.
-It allows users to create, read, update, and delete notes.
-Web frameworks were avoided, and the application is built using Ruby 3.4.4, Rack,
-SQLite3, 
+
+The application is built using Ruby 3.4.4, Rack and SQLite3. I avoided using web frameworks,
+like Sinatra and Rails, to learn more about their internals.
 
 You can use **Docker** and **docker-compose** to run development environment:
 
 ```
-docker-compose run --service-ports web bash
+docker-compose run --rm --service-ports web bash
 ```
 
-Then install dependencies:
+Install dependencies:
 
 ```
 bin/setup
@@ -22,17 +23,26 @@ bin/setup
 Run the application:
 
 ```
-rackup -p 3000
+bin/dev
 ```
 
-Visit `localhost:3000` in your web browser to see the application running. 
-If the application seems not to be running, you might try adding `--host` to the `rackup` command:
+Visit `localhost:3000` in your web browser to see the application running.
+Note that the above command runs `rackup -p 3000 --host 0.0.0.0`
+and you might need to change this for your context.
+
+## Rake commands
+
+You can use rake commands to create and drop the database:
 
 ```
-rackup -p 3000 --host 0.0.0.0
+rake db_create
+
+rake db_drop
 ```
 
+## Rspec
 
+Use the `rspec` command to run automated tests.
 
 ### Some references:
 

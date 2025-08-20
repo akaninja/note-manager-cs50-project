@@ -19,28 +19,23 @@ RSpec.configure do |config|
   require 'debug'
   require 'rack/test'
   require 'capybara'
+  require 'rspec'
   require 'capybara/rspec'
-
+  config.include Capybara::DSL
+  config.include Capybara::RSpecMatchers
   Capybara.app = NoteManager::Application.new
   Capybara.register_driver :rack_test do |app|
     Capybara::RackTest::Driver.new(app, headers: { 'HTTP_USER_AGENT' => 'Capybara' })
   end
+  Capybara.default_driver = :rack_test
 
-  config.before(:suite) do
-    ENV["RACK_ENV"] = "test"
-  end
-
-  config.after(:suite) do
-    ENV["RACK_ENV"] = "development"
-  end
-
-  config.before(:each) do
-    NoteManager::Database.connect
-  end
-
-  config.after(:each) do
-    NoteManager::Database.drop_database
-  end
+  # config.before(:suite) do
+  #   ENV["RACK_ENV"] = "test"
+  # end
+  #
+  # config.after(:suite) do
+  #   ENV["RACK_ENV"] = "development"
+  # end
 
   # config selenium_chrome_headless for system testing
   # rspec-expectations config goes here. You can use an alternate
