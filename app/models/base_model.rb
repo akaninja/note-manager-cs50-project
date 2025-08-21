@@ -10,7 +10,7 @@ class BaseModel
       data = serialized_object.keys.join(", ")
       values = serialized_object.values
       begin
-        db.execute("INSERT INTO #{object.class.to_s.downcase + "s"} (#{data}) VALUES (?, ?)", values)
+        db.execute("INSERT INTO #{class_name_db(object) + "s"} (#{data}) VALUES (#{ ('?, ' * values.size).delete_suffix(', ')})", values)
         object.id = db.execute("SELECT last_insert_rowid()")[0][0]
         object
       rescue SQLite3::Exception => e
@@ -36,6 +36,10 @@ class BaseModel
     end
 
     def find_by(attributes = {})
+      where(attributes).first
+    end
+
+    def where(attributes = {})
       sql_query = "SELECT * FROM #{self.to_s}s WHERE "
       attributes.each_pair { |k,v| sql_query << "#{k}='#{v}' AND " }
       objects = db.execute(sql_query.delete_suffix("AND "))
@@ -64,6 +68,10 @@ class BaseModel
 
     def headers
       db.execute ("SELECT name FROM pragma_table_info('#{ self.to_s + "s"}');")
+    end
+
+    def class_name_db(object)
+      object.class.to_s.split(/(?=[A-Z])/).join('_').downcase
     end
   end
 

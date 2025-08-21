@@ -1,7 +1,7 @@
 class NotesController < BaseController
   def index
     if user_logged_in?
-      @notes = Note.all
+      @notes = Note.where(user_id: current_user.id)
       @note = Note.new
       render template
     else
@@ -23,11 +23,11 @@ class NotesController < BaseController
   end
 
   def create
-    @note = Note.new(note_params)
+    @note = Note.new(note_params.merge(user_id: current_user.id))
     if @note.save
       redirect_to("http://localhost:3000/notes/#{@note.id.to_s}", template(:show))
     else
-      @notes = Note.all
+      @notes = Note.where(user_id: current_user.id)
       render template(:index)
     end
   end

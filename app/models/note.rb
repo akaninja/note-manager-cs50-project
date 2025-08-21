@@ -1,9 +1,10 @@
 class Note < BaseModel
-  attr_accessor :id, :title, :description, :completed
+  attr_accessor :id, :title, :description, :user_id
   attr_reader :created_at, :errors
 
   def initialize(attributes = {})
     @id = attributes[:id]
+    @user_id = attributes[:user_id]
     @title = attributes[:title]
     @description = attributes[:description]
     @errors = []
@@ -12,6 +13,7 @@ class Note < BaseModel
   def to_hash
     {
       id: @id,
+      user_id: @user_id,
       title: @title,
       description: @description,
       created_at: @created_at,
@@ -19,7 +21,7 @@ class Note < BaseModel
   end
 
   def valid?
-    validate_presence_of(:title, :description)
+    validate_presence_of(:title, :description, :user_id)
 
     return false if @errors.any?
 
