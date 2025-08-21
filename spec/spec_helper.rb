@@ -21,13 +21,13 @@ RSpec.configure do |config|
   require 'capybara'
   require 'rspec'
   require 'capybara/rspec'
-  config.include Capybara::DSL
-  config.include Capybara::RSpecMatchers
-  Capybara.app = NoteManager::Application.new
-  Capybara.register_driver :rack_test do |app|
-    Capybara::RackTest::Driver.new(app, headers: { 'HTTP_USER_AGENT' => 'Capybara' })
-  end
-  Capybara.default_driver = :rack_test
+  # config.include Capybara::DSL
+  # config.include Capybara::RSpecMatchers
+  # Capybara.app = NoteManager::Application.new
+  # Capybara.register_driver :rack_test do |app|
+  #   Capybara::RackTest::Driver.new(app, headers: { 'HTTP_USER_AGENT' => 'Capybara' })
+  # end
+  # Capybara.default_driver = :rack_test
 
   # config.before(:suite) do
   #   ENV["RACK_ENV"] = "test"

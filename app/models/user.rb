@@ -58,7 +58,7 @@ class User < BaseModel
   end
 
   def self.authenticate(email, password)
-    user = User.find_by(email: email).first
+    user = User.find_by(email: email)
     return user if (user && user.password == password)
 
     false
