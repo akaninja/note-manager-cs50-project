@@ -12,7 +12,7 @@ class NotesController < BaseController
   end
 
   def show
-    if user_logged_in?
+    if user_logged_in? && authorized?
       @note = Note.find(params[:id])
       render template
     else
@@ -22,13 +22,47 @@ class NotesController < BaseController
     end
   end
 
-  def create
-    @note = Note.new(note_params.merge(user_id: current_user.id))
-    if @note.save
-      redirect_to("http://localhost:3000/notes/#{@note.id.to_s}", template(:show))
+  def edit
+    if user_logged_in? && authorized?
+      @note = Note.find(params[:id])
+      render template
     else
-      @notes = Note.where(user_id: current_user.id)
-      render template(:index)
+      set_flash('alert', "Not authorized.")
+
+      redirect_to("http://localhost:3000/notes", template(:index, "base"))
+    end
+  end
+
+  def update
+    if user_logged_in? && authorized?
+      @note = Note.find(params[:id])
+      if @note.update(title: note_params[:title], description: note_params[:description])
+        set_flash('notice', "Update successfull")
+
+        render template(:show)
+      else
+        render template(:edit)
+      end
+    else
+      set_flash('alert', "Not authorized.")
+
+      redirect_to("http://localhost:3000", template(:index, "base"))
+    end
+  end
+
+  def create
+    if user_logged_in? && authorized?
+      @note = Note.new(note_params.merge(user_id: current_user.id))
+      if @note.save
+        redirect_to("http://localhost:3000/notes/#{@note.id.to_s}", template(:show))
+      else
+        @notes = Note.where(user_id: current_user.id)
+        render template(:index)
+      end
+    else
+      set_flash('alert', "Not authorized.")
+
+      redirect_to("http://localhost:3000", template(:index, "home"))
     end
   end
 
@@ -37,5 +71,9 @@ class NotesController < BaseController
   def note_params
     s_params = symbolize_keys(params)
     { title: s_params[:title], description: s_params[:description] }
+  end
+
+  def authorized?
+    Note.find(params[:id]).user_id == current_user.id
   end
 end

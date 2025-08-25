@@ -1,0 +1,13 @@
+<% message = get_flash('alert') %>
+<% unless message == nil or message == "" %>
+  <div class="alert alert-danger" role="alert">
+    <%= message %>
+  </div>
+<% end %>
+
+<% notice = get_flash('notice') %>
+<% unless notice == nil or notice == "" %>
+  <div class="alert alert-success" role="alert">
+    <%= notice %>
+  </div>
+<% end %>

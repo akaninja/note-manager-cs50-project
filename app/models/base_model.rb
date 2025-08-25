@@ -10,8 +10,24 @@ class BaseModel
       data = serialized_object.keys.join(", ")
       values = serialized_object.values
       begin
-        db.execute("INSERT INTO #{class_name_db(object) + "s"} (#{data}) VALUES (#{ ('?, ' * values.size).delete_suffix(', ')})", values)
+        db.execute("INSERT INTO #{class_name_db(object)} (#{data}) VALUES (#{ ('?, ' * values.size).delete_suffix(', ')})", values)
         object.id = db.execute("SELECT last_insert_rowid()")[0][0]
+        object
+      rescue SQLite3::Exception => e
+        puts "SQLite Error: #{e.message}"
+        false
+      end
+    end
+
+    def update(object)
+      serialized_object = object.to_hash
+      serialized_object = delete_fields_to_save(serialized_object)
+      sql_query = "UPDATE #{class_name_db(object)} SET "
+      serialized_object.each_pair { |k,v| sql_query << "#{k}='#{v}', " }
+      sql_query = sql_query.delete_suffix(", ")
+      sql_query << "WHERE id = #{object.id}"
+      begin
+        db.execute(sql_query)
         object
       rescue SQLite3::Exception => e
         puts "SQLite Error: #{e.message}"
@@ -28,7 +44,12 @@ class BaseModel
     end
 
     def find(id)
+      begin
       attributes = db.execute("SELECT * FROM #{self.to_s}s WHERE id=#{id}").flatten
+      rescue SQLite3::Exception => e
+        puts "SQLite Error: #{e.message}"
+        false
+      end
       command = headers.flatten.map.with_index { |n,i| [n.to_sym, attributes[i]] }
       return nil if command.flatten.empty?
 
@@ -71,7 +92,7 @@ class BaseModel
     end
 
     def class_name_db(object)
-      object.class.to_s.split(/(?=[A-Z])/).join('_').downcase
+      object.class.to_s.split(/(?=[A-Z])/).join('_').downcase + "s"
     end
   end
 
@@ -79,6 +100,10 @@ class BaseModel
 
   def save
     self.class.save(self)
+  end
+
+  def update(attributes={})
+    self.class.update(self)
   end
 
   def validate_presence_of(*args)

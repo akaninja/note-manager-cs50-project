@@ -8,11 +8,11 @@ class SessionsController < BaseController
       session['user_id'] = @user.id
       set_flash('notice', "Logged in successfully")
 
-      return redirect_to("http://localhost:3000/notes", template(:index))
+      redirect_to("http://localhost:3000/notes", template(:index))
     else
       set_flash('alert', "Check your e-mail and password and try again.")
 
-      return redirect_to("http://localhost:3000", template(:index))
+      redirect_to("http://localhost:3000", template(:index))
     end
   end
 
