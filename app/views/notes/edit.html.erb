@@ -1,0 +1,47 @@
+<!doctype html>
+
+<html lang="en" class="h-100">
+  <%= render_partial "share/_head.html.erb" %>
+  <body>
+    <%= render_partial "share/_navbar.html.erb" %>
+    <main>
+
+      <div class="album py-5 bg-light">
+        <div class="container">
+          <% if @note.errors.any? %>
+            <% @note.errors.each do |message| %>
+              <div class="alert alert-danger" role="alert">
+                <%= message %>
+              </div>
+            <% end %>
+          <% end %>
+
+          <%= render_partial "share/_flash_messages.html.erb" %>
+
+          <form action="/notes/<%= @note.id %>/update" method="post">
+            <div class="mb-3">
+              <label for="title" class="form-label">Title</label>
+              <input type="text" class="form-control" name="title" value="<%= @note.title %>">
+            </div>
+            <div class="mb-3">
+              <label for="description" class="form-label">Description</label>
+                <input type="text" class="form-control" name="description" value="<%= @note.description %>">
+            </div>
+            <button type="submit" class="btn btn-primary">Submit</button>
+          </form>
+        </div>
+      </div>
+    </main>
+    <footer class="text-muted py-5">
+      <div class="container">
+        <p class="float-end mb-1">
+        <a href="#">Back to top</a>
+        </p>
+        <p class="mb-1">Album example is © Bootstrap, but please download and customize it for yourself!</p>
+        <p class="mb-0">New to Bootstrap? <a href="/">Visit the homepage</a> or read our <a href="/docs/5.0/getting-started/introduction/">getting started guide</a>.</p>
+      </div>
+    </footer>
+
+  </body>
+
+</html>

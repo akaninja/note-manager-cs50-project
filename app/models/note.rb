@@ -33,4 +33,11 @@ class Note < BaseModel
 
     super
   end
+
+  def update(attributes = {})
+    attributes.each_pair { |k,v| self.send((k.to_s + "=").to_sym, v) }
+    return false unless valid?
+
+    super
+  end
 end

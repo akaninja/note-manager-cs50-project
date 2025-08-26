@@ -48,12 +48,15 @@ class Router
                @request.params['_method'] == "delete" ? :destroy : :create
              end
     case section
-    when "new"
-      [nil, :new]
     when nil
       [nil, action]
     else
-      [section, :show]
+      action = path_sections[2]
+      if action
+        [section, action]
+      else
+        [section, :show]
+      end
     end
   end
 
