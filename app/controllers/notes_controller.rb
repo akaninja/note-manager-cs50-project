@@ -18,7 +18,7 @@ class NotesController < BaseController
     else
       set_flash('alert', "Not authorized.")
 
-      redirect_to("http://localhost:3000", template(:index, "base"))
+      redirect_to("http://localhost:3000/notes", template(:index, "base"))
     end
   end
 
@@ -46,12 +46,12 @@ class NotesController < BaseController
     else
       set_flash('alert', "Not authorized.")
 
-      redirect_to("http://localhost:3000", template(:index, "base"))
+      redirect_to("http://localhost:3000/notes", template(:index, "base"))
     end
   end
 
   def create
-    if user_logged_in? && authorized?
+    if user_logged_in?
       @note = Note.new(note_params.merge(user_id: current_user.id))
       if @note.save
         redirect_to("http://localhost:3000/notes/#{@note.id.to_s}", template(:show))
@@ -62,7 +62,7 @@ class NotesController < BaseController
     else
       set_flash('alert', "Not authorized.")
 
-      redirect_to("http://localhost:3000", template(:index, "home"))
+      redirect_to("http://localhost:3000/notes", template(:index, "base"))
     end
   end
 
