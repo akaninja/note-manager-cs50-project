@@ -35,6 +35,16 @@ class BaseModel
       end
     end
 
+    def delete(id)
+      begin
+        db.execute("DELETE FROM #{self.to_s + "s"} WHERE id = #{id}")
+        true
+      rescue SQLite3::Exception => e
+        puts "SQLite Error: #{e.message}"
+        false
+      end
+    end
+
     def all
       objects = db.execute("SELECT * FROM #{self.to_s + "s"}")
       objects.map do |object|

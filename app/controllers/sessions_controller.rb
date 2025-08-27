@@ -16,11 +16,11 @@ class SessionsController < BaseController
     end
   end
 
-  def destroy
+  def delete
     session['user_id'] = nil
     set_flash('alert', "You have logged out successfully.")
 
-    return redirect_to("http://localhost:3000", template(:index))
+    return redirect_to("http://localhost:3000", template(:index, "base"))
   end
 
   private

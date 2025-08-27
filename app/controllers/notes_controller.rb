@@ -54,7 +54,8 @@ class NotesController < BaseController
     if user_logged_in?
       @note = Note.new(note_params.merge(user_id: current_user.id))
       if @note.save
-        redirect_to("http://localhost:3000/notes/#{@note.id.to_s}", template(:show))
+        set_flash("notice", "Note created successfully.")
+        redirect_to("http://localhost:3000/notes/#{@note.id.to_s}", template(:show, "base"))
       else
         @notes = Note.where(user_id: current_user.id)
         render template(:index)
@@ -63,6 +64,17 @@ class NotesController < BaseController
       set_flash('alert', "Not authorized.")
 
       redirect_to("http://localhost:3000/notes", template(:index, "base"))
+    end
+  end
+
+  def delete
+    if user_logged_in? && authorized?
+      note = Note.delete(params[:id])
+      set_flash("notice", "Note deleted successfully.") if note
+
+      @note = Note.new
+      @notes = Note.where(user_id: current_user.id)
+      render template(:index)
     end
   end
 
