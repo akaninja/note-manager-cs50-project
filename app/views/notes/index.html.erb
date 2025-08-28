@@ -46,6 +46,10 @@
                         <div class="btn-group">
                           <a href="/notes/<%= note.id.to_s %>" type="button" class="btn btn-sm btn-outline-secondary">View</a>
                           <a href="/notes/<%= note.id.to_s %>/edit" type="button" class="btn btn-sm btn-outline-secondary">Edit</a>
+                          <form action="/notes/<%= note.id %>" method="post">
+                            <input type="hidden" name="_method" value="delete">
+                            <button type="submit" class="btn btn-sm btn-outline-secondary">Delete</button>
+                          </form>
                         </div>
                       </div>
                     </div>

@@ -42,20 +42,25 @@ class Router
   end
 
   def find_id_and_action(section)
-    action = if @request.get?
-               :index
-             else
-               @request.params['_method'] == "delete" ? :destroy : :create
-             end
-    case section
-    when nil
-      [nil, action]
-    else
-      action = path_sections[2]
-      if action
-        [section, action]
+    if @request.get?
+      n_action = path_sections[2]
+      if n_action.nil?
+        if section.nil?
+          [nil, :index]
+        else
+          [section, :show]
+        end
       else
-        [section, :show]
+        [section, n_action]
+      end
+    else
+      n_action = path_sections[2]
+      if @request.params['_method'] == "delete"
+        [section, :delete]
+      elsif n_action.nil?
+        [section, :create]
+      else
+        [section, n_action]
       end
     end
   end
