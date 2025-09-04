@@ -16,7 +16,6 @@ use Rack::Session::Cookie, # :domain => "localhost",
                            :secret => ENV["SECRET_KEY"],
                            :expire_after => 3600 # Session expiration in seconds
 
-
 # Use rack middleware to reload application when files change
 use Rack::Reloader, 0
 
