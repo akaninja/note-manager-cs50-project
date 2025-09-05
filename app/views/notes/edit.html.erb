@@ -25,22 +25,15 @@
             </div>
             <div class="mb-3">
               <label for="description" class="form-label">Description</label>
-                <input type="text" class="form-control" name="description" value="<%= @note.description %>">
+              <textarea type="text" class="form-control" name="description" value="<%= @note.description %>"><%= @note.description %></textarea>
             </div>
             <button type="submit" class="btn btn-primary">Submit</button>
           </form>
         </div>
       </div>
     </main>
-    <footer class="text-muted py-5">
-      <div class="container">
-        <p class="float-end mb-1">
-        <a href="#">Back to top</a>
-        </p>
-        <p class="mb-1">Album example is © Bootstrap, but please download and customize it for yourself!</p>
-        <p class="mb-0">New to Bootstrap? <a href="/">Visit the homepage</a> or read our <a href="/docs/5.0/getting-started/introduction/">getting started guide</a>.</p>
-      </div>
-    </footer>
+
+    <%= render_partial "share/_footer.html.erb" %>
 
   </body>
 

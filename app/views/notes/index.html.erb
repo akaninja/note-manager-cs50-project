@@ -2,6 +2,24 @@
 
 <html lang="en" class="h-100">
   <%= render_partial "share/_head.html.erb" %>
+  <script>
+    function filterByTerm(event) {
+      const searchTerm = event.target.value.toLowerCase();
+      const listItems = document.querySelectorAll("div#notes-list div.note-card");
+
+      listItems.forEach(function(item) {
+        const title = item.querySelector(".note-title").innerText.toLowerCase();
+        const description = item.querySelector(".note-description").innerText.toLowerCase();
+        item.style.display = "revert"
+
+        if ((!title.includes(searchTerm)) && (!description.includes(searchTerm))) {
+          item.style.display = "none"
+        }
+      })
+    }
+
+  </script>
+
   <body>
     <%= render_partial "share/_navbar.html.erb" %>
     <main>
@@ -25,7 +43,7 @@
             </div>
             <div class="mb-3">
               <label for="description" class="form-label">Description</label>
-              <input type="text" class="form-control" name="description">
+              <textarea type="text" class="form-control" name="description"></textarea>
             </div>
             <button type="submit" class="btn btn-primary">Submit</button>
           </form>
@@ -35,13 +53,17 @@
       <div class="album py-5 bg-light">
         <div class="container">
 
-            <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-3">
+          <form class="mb-3">
+            <input class="form-control me-2" type="search" placeholder="Type to filter by title and description" aria-label="Search"  oninput="filterByTerm(event)">
+          </form>
+
+            <div id="notes-list" class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-3">
               <% @notes.each do |note| %>
-                <div class="col">
+                <div class="col note-card">
                   <div class="card shadow-sm">
                     <div class="card-body">
-                      <h3 class="card-head"><%= note.title %></h3>
-                      <p class="card-text"><%= note.description %></p>
+                      <h3 class="note-title card-head"><%= note.title %></h3>
+                      <p class="note-description card-text"><%= note.description %></p>
                       <div class="d-flex justify-content-between align-items-center">
                         <div class="btn-group">
                           <a href="/notes/<%= note.id.to_s %>" type="button" class="btn btn-sm btn-outline-secondary">View</a>
@@ -82,15 +104,7 @@
       </div>
     </main>
 
-    <footer class="text-muted py-5">
-      <div class="container">
-        <p class="float-end mb-1">
-        <a href="#">Back to top</a>
-        </p>
-        <p class="mb-1">Album example is © Bootstrap, but please download and customize it for yourself!</p>
-        <p class="mb-0">New to Bootstrap? <a href="/">Visit the homepage</a> or read our <a href="/docs/5.0/getting-started/introduction/">getting started guide</a>.</p>
-      </div>
-    </footer>
+    <%= render_partial "share/_footer.html.erb" %>
 
   </body>
 
