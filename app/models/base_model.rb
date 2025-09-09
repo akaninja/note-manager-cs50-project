@@ -80,6 +80,32 @@ class BaseModel
       end
     end
 
+    def has_many(table, self_id, self_class)
+      objects = db.execute <<~SQL
+        SELECT * FROM #{table}
+        WHERE #{self_class.downcase}_id = #{self_id};
+        SQL
+      t_headers = db.execute ("SELECT name FROM pragma_table_info('#{ table }');")
+      objects.map do |object|
+        command = t_headers.flatten.map.with_index { |n,i| [n.to_sym, object[i]] }
+        eval("#{table.delete_suffix('s').capitalize}.new(Hash[*command.flatten])")
+      end
+    end
+
+    def has_many_through(table, association, self_id, self_class)
+      objects = db.execute <<~SQL
+        SELECT t.* FROM #{table} t
+        JOIN #{association} a ON t.id = a.#{table.delete_suffix('s')}_id
+        JOIN #{self_class.downcase << 's'} c ON c.id = a.#{self_class.downcase}_id
+        WHERE a.#{self_class.downcase}_id = #{self_id};
+        SQL
+      t_headers = db.execute ("SELECT name FROM pragma_table_info('#{ table }');")
+      objects.map do |object|
+        command = t_headers.flatten.map.with_index { |n,i| [n.to_sym, object[i]] }
+        eval("#{table.delete_suffix('s').capitalize}.new(Hash[*command.flatten])")
+      end
+    end
+
     private
 
     def db
@@ -114,6 +140,14 @@ class BaseModel
 
   def update(attributes={})
     self.class.update(self)
+  end
+
+  def has_many(table, self_id)
+    self.class.has_many(table, self_id, self.class.to_s)
+  end
+
+  def has_many_through(table, association, self_id)
+    self.class.has_many_through(table, association, self_id, self.class.to_s)
   end
 
   def validate_presence_of(*args)

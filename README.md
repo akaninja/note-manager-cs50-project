@@ -5,8 +5,26 @@ Project for CS50 course.
 
 This is a simple note manager application built with Ruby.
 
-The application is built using Ruby 3.4.4, Rack and SQLite3. I avoided using web frameworks,
-like Sinatra and Rails, to learn more about their internals.
+The application was built using Ruby 3.4.4, Rack, SQLite3 and Bootstrap 5.
+I avoided using gems, like Sinatra and Rails, to practice implementing some the web framework internals.
+
+`BaseModel` and `BaseController` classes were implemented to isolate certain
+code responsibilities and can be inherited to new models and controllers.
+
+`Router` and `Database` classes were implemented to deal with managing requests and managing the database.
+
+This is not the safest way to create web application for real world use.
+
+When I started implementing this project I used AI to give a base structure for the application, because I thought it would save me time. However it ended up adding too many useless lines of code. That is why the first few commits present some code that is later completely removed.
+
+## Features
+
+- Login with a pre-created user (available after seeding the database);
+- Register notes with a title, description and add labels;
+- Edit and delete notes;
+- Filter notes by search term.
+
+## Developtment
 
 You can use **Docker** and **docker-compose** to run development environment:
 
@@ -40,9 +58,24 @@ rake db_create
 rake db_drop
 ```
 
+To populate the development database run `rake db_seed`.
+Edit the `lib/tasks/seed_database.rb` file to add custom objects to the database.
+
+The database will be seeded with a couple of users for navigation:
+
+```
+email: user@email.com
+password: 123456
+email: other_user@email.com
+password: 123456
+```
+
 ## Rspec
 
-Use the `rspec` command to run automated tests.
+Rspec is configured but system tests are not working properly.
+Only unit tests are currently running.
+
+Run tests with `rspec` command.
 
 ### Some references:
 

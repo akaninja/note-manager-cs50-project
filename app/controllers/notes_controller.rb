@@ -1,6 +1,7 @@
 class NotesController < BaseController
   def index
     if user_logged_in?
+      @labels = Label.all
       @notes = Note.where(user_id: current_user.id)
       @note = Note.new
       render template
@@ -14,6 +15,8 @@ class NotesController < BaseController
   def show
     if user_logged_in? && authorized?
       @note = Note.find(params[:id])
+      @labels = @note.labels
+
       render template
     else
       set_flash('alert', "Not authorized.")
@@ -25,6 +28,8 @@ class NotesController < BaseController
   def edit
     if user_logged_in? && authorized?
       @note = Note.find(params[:id])
+      @labels = Label.all
+
       render template
     else
       set_flash('alert', "Not authorized.")
@@ -37,10 +42,15 @@ class NotesController < BaseController
     if user_logged_in? && authorized?
       @note = Note.find(params[:id])
       if @note.update(title: note_params[:title], description: note_params[:description])
+        labels = labels_params[:labels_options]
+        @note.update_labels(labels)
+        @labels = @note.labels
         set_flash('notice', "Update successfull")
 
         render template(:show)
       else
+        @labels = Label.all
+
         render template(:edit)
       end
     else
@@ -54,9 +64,14 @@ class NotesController < BaseController
     if user_logged_in?
       @note = Note.new(note_params.merge(user_id: current_user.id))
       if @note.save
+        labels = labels_params[:labels_options]
+        @note.add_labels(labels) if !labels.nil?
+
         set_flash("notice", "Note created successfully.")
+
         redirect_to("http://localhost:3000/notes/#{@note.id.to_s}", template(:show, "base"))
       else
+        @labels = Label.all
         @notes = Note.where(user_id: current_user.id)
         render template(:index)
       end
@@ -74,6 +89,7 @@ class NotesController < BaseController
 
       @note = Note.new
       @notes = Note.where(user_id: current_user.id)
+      @labels = Label.all
       render template(:index)
     end
   end
@@ -83,6 +99,11 @@ class NotesController < BaseController
   def note_params
     s_params = symbolize_keys(params)
     { title: s_params[:title], description: s_params[:description] }
+  end
+
+  def labels_params
+    s_params = symbolize_keys(params)
+    { labels_options: s_params[:labels_options] }
   end
 
   def authorized?

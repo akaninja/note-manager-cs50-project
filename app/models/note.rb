@@ -10,6 +10,30 @@ class Note < BaseModel
     @errors = []
   end
 
+  def add_labels(labels_ids = [])
+    labels_ids.each { |id| Notelabel.new(note_id: self.id, label_id: id).save }
+    self
+  end
+
+  def delete_labels
+    notelabels.each { |nl| Notelabel.delete(nl.id) }
+    self
+  end
+
+  def update_labels(labels_ids = [])
+    delete_labels
+    add_labels(labels_ids)
+    self
+  end
+
+  def notelabels
+    has_many('notelabels', self.id)
+  end
+
+  def labels
+    has_many_through("labels", "notelabels", self.id)
+  end
+
   def to_hash
     {
       id: @id,

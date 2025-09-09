@@ -29,3 +29,7 @@ end
 task :db_test_drop do
   ruby "lib/tasks/drop_test_database.rb"
 end
+
+task :db_seed do
+  ruby "lib/tasks/seed_database.rb"
+end

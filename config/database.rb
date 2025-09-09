@@ -34,6 +34,23 @@ module NoteManager
         created_at DATETIME default CURRENT_TIMESTAMP
         );
         SQL
+        @db.execute <<~SQL
+        CREATE TABLE IF NOT EXISTS labels (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        name VARCHAR(255) NOT NULL UNIQUE,
+        created_at DATETIME default CURRENT_TIMESTAMP
+        );
+        SQL
+        @db.execute <<~SQL
+        CREATE TABLE IF NOT EXISTS notelabels (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        created_at DATETIME default CURRENT_TIMESTAMP,
+        note_id INTEGER NOT NULL,
+        label_id INTEGER NOT NULL,
+        FOREIGN KEY (note_id) REFERENCES notes(id),
+        FOREIGN KEY (label_id) REFERENCES labels(id)
+        );
+        SQL
       end
 
       def drop_database
