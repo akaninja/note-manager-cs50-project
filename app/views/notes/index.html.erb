@@ -45,6 +45,18 @@
               <label for="description" class="form-label">Description</label>
               <textarea type="text" class="form-control" name="description"></textarea>
             </div>
+            <div class="mb-3">
+
+              <% @labels.each do |label| %>
+                <div class="form-check form-check-inline">
+                  <input name="labels_options[]" class="form-check-input" type="checkbox" value="<%=label.id%>" id="label-<%= label.name %>">
+                  <label class="form-check-label" for="label-<%= label.name %>">
+                    <%= label.name %>
+                  </label>
+                </div>
+              <% end %>
+
+            </div>
             <button type="submit" class="btn btn-primary">Submit</button>
           </form>
         </div>
@@ -62,8 +74,8 @@
                 <div class="col note-card">
                   <div class="card shadow-sm">
                     <div class="card-body">
-                      <h3 class="note-title card-head"><%= note.title %></h3>
-                      <p class="note-description card-text"><%= note.description %></p>
+                      <h3 class="note-title card-head text-truncate"><%= note.title %></h3>
+                      <p class="note-description card-text text-truncate"><%= note.description %></p>
                       <div class="d-flex justify-content-between align-items-center">
                         <div class="btn-group">
                           <a href="/notes/<%= note.id.to_s %>" type="button" class="btn btn-sm btn-outline-secondary">View</a>
