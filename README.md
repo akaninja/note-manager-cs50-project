@@ -24,7 +24,7 @@ When I started implementing this project I used AI to give a base structure for 
 - Edit and delete notes;
 - Filter notes by search term.
 
-## Developtment
+## Development
 
 You can use **Docker** and **docker-compose** to run development environment:
 
@@ -76,6 +76,15 @@ Rspec is configured but system tests are not working properly.
 Only unit tests are currently running.
 
 Run tests with `rspec` command.
+
+## Feature suggestions to be implemented
+
+- Custom labels.
+- User registration.
+- Admin user and user management (edit email and password, two factor authentication etc).
+- Add asynchronous execution in the background for reminders.
+- Rich text editor for description.
+- Add attachments to notes.
 
 ### Some references:
 
